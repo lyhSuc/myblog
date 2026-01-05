@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCapsule - 个人博客</title>
+    <!-- Reset & Base Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Feather Icons (Thinner, cleaner) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <!-- LEFT SIDEBAR (Navigation) -->
+        <aside id="aside" class="app-aside">
+            <div class="aside-scroll">
+                <!-- User Profile -->
+                <div class="user-profile">
+                    <div class="avatar-circle">
+                        <img src="https://ui-avatars.com/api/?name=Me&background=fb7299&color=fff" alt="Avatar">
+                    </div>
+                    <h3 class="username">博主名称</h3>
+                    <p class="bio">一句简单的自我介绍</p>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="nav-menu">
+                    <ul>
+                        <li class="active"><a href="#"><i data-feather="home"></i> <span>首页</span></a></li>
+                        <li><a href="#"><i data-feather="code"></i> <span>技术</span></a></li>
+                        <li><a href="#"><i data-feather="coffee"></i> <span>生活</span></a></li>
+                        <li><a href="#"><i data-feather="image"></i> <span>相册</span></a></li>
+                        <li><a href="#"><i data-feather="link"></i> <span>友链</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main id="content" class="app-content">
+            <!-- Header (Music Player & Search) -->
+            <header class="content-header">
+                <button class="mobile-menu-btn"><i data-feather="menu"></i></button>
+
+                <!-- Search Trigger (Moved to Left) -->
+                <div class="header-tools">
+                    <button class="search-trigger"><i data-feather="search"></i></button>
+                </div>
+
+                <!-- Music Player Component (Right) -->
+                <div class="header-music">
+                    <div class="music-cover spin">
+                        <img src="https://picsum.photos/50/50?random=music" alt="Cover">
+                    </div>
+                    <div class="music-info">
+                        <div class="music-text">正在播放: 这里的风景 - 许嵩</div>
+                    </div>
+                    <div class="music-controls">
+                        <button class="music-btn"><i data-feather="skip-back"></i></button>
+                        <button class="music-btn play"><i data-feather="play"></i></button>
+                        <button class="music-btn"><i data-feather="skip-forward"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="posts-container">
+                <!-- Post Card Loop (Demo) -->
+                <article class="post-card">
+                    <div class="post-cover" style="background-image: url('https://picsum.photos/800/400?random=1');">
+                    </div>
+                    <div class="post-info">
+                        <div class="meta">
+                            <span class="category"><i data-feather="folder"></i> 技术教程</span>
+                            <span class="date"><i data-feather="clock"></i> 2024-01-05</span>
+                        </div>
+                        <h2 class="title"><a href="#">这里是文章标题示例：如何1:1复刻Handsome主题</a></h2>
+                        <div class="excerpt">
+                            这是一段文章摘要。Handsome主题以其简洁的三栏布局和丰富的功能深受喜爱。本文将介绍如何使用纯HTML和CSS来复刻这一经典设计...
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-cover" style="background-image: url('https://picsum.photos/800/400?random=2');">
+                    </div>
+                    <div class="post-info">
+                        <div class="meta">
+                            <span class="category"><i data-feather="pen-tool"></i> 随笔感悟</span>
+                            <span class="date"><i data-feather="clock"></i> 2024-01-04</span>
+                        </div>
+                        <h2 class="title"><a href="#">生活的碎片与思考</a></h2>
+                        <div class="excerpt">
+                            这里是另一篇文章的摘要。生活不仅仅是代码，还有诗和远方。记录生活中的点滴，分享当下的感悟...
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <footer class="content-footer">
+                <p>&copy; 2024 MindCapsule. Powered by Passion.</p>
+            </footer>
+        </main>
+
+        <!-- RIGHT SIDEBAR (Widgets) -->
+        <aside id="sidebar" class="app-sidebar-right">
+            <!-- Widget: Blog Information (The complex one) -->
+            <div class="widget blog-info">
+                <h3 class="widget-title"><i data-feather="info"></i> 博客信息</h3>
+                <div class="widget-body">
+                    <!-- Profile Info -->
+                    <div class="info-profile">
+                        <img src="https://ui-avatars.com/api/?name=Me&background=fb7299&color=fff" alt="Avatar"
+                            class="info-avatar">
+                        <div class="info-text">
+                            <span class="info-name">博主名称</span>
+                            <span class="info-bio">生活不仅是眼前的苟且</span>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="info-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">文章</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">256</span>
+                            <span class="stat-label">评论</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">188</span>
+                            <span class="stat-label">运行天数</span>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="info-social">
+                        <a href="#" class="social-btn github"><i data-feather="github"></i></a>
+                        <a href="#" class="social-btn mail"><i data-feather="mail"></i></a>
+                        <a href="#" class="social-btn rss"><i data-feather="rss"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget: Recent Posts -->
+            <div class="widget recent-posts">
+                <h3 class="widget-title"><i data-feather="file-text"></i> 最新文章</h3>
+                <ul>
+                    <li><a href="#">使用 CSS Grid 实现三栏布局</a></li>
+                    <li><a href="#">2024 年度总结</a></li>
+                    <li><a href="#">学习 React 的心路历程</a></li>
+                </ul>
+            </div>
+
+            <!-- Widget: Tags -->
+            <div class="widget tags-cloud">
+                <h3 class="widget-title"><i data-feather="tag"></i> 标签云</h3>
+                <div class="tags">
+                    <a href="#">前端</a>
+                    <a href="#">设计</a>
+                    <a href="#">生活</a>
+                    <a href="#">Typecho</a>
+                    <a href="#">CSS</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Initialize Feather Icons -->
+    <script>
+        feather.replace();
+    </script>
+    <!-- Main Logic -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

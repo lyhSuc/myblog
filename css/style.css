@@ -1,0 +1,641 @@
+:root {
+    /* ------------------------------
+       Theme Variables (Rosetears Replica)
+    ------------------------------ */
+    --bg-body: #f9f9f9;
+    /* Global Background */
+    --bg-card: #ffffff;
+    /* Card Background */
+    --bg-sidebar: #f9f9f9;
+    /* Left Sidebar Background */
+
+    /* Exact Colors from Analysis */
+    --text-main: #777777;
+    /* Main Text Color (#777) */
+    --text-dark: #555555;
+    /* Headings (#555) */
+    --text-light: #98a6ad;
+    /* Meta/Secondary */
+
+    --color-primary: #fb7299;
+    /* Pink Accent */
+    --color-hover-bg: rgba(0, 0, 0, 0.03);
+
+    --width-aside: 230px;
+    /* Fixed Left Sidebar */
+    --width-sidebar: 250px;
+    /* Fixed Right Sidebar */
+
+    /* Exact Shadow & Radius */
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05);
+    /* Softer, verified shadow */
+    --border-radius: 6px;
+    /* Verified radius */
+
+    --font-family: "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ------------------------------
+   Reset & Base
+------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-body);
+    font-family: var(--font-family);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    /* Critical for that "crisp" look */
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-main);
+    transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+ul {
+    list-style: none;
+}
+
+/* ------------------------------
+   App Layout (Grid)
+------------------------------ */
+.app-container {
+    display: grid;
+    grid-template-columns: var(--width-aside) 1fr var(--width-sidebar);
+    min-height: 100vh;
+}
+
+/* ------------------------------
+   Left Sidebar
+------------------------------ */
+.app-aside {
+    background-color: var(--bg-sidebar);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    /* No border-right in target, usually just whitespace or subtle separation */
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.aside-scroll {
+    overflow-y: auto;
+    padding: 20px;
+    height: 100%;
+}
+
+.user-profile {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+}
+
+.avatar-circle img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    /* Target has a subtle white border/glow */
+    border: 3px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 15px;
+    transition: transform 0.4s ease;
+}
+
+.avatar-circle img:hover {
+    transform: rotate(360deg);
+}
+
+.username {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.bio {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* Nav Menu - Exact Replica */
+.nav-menu ul li {
+    margin-bottom: 2px;
+}
+
+.nav-menu ul li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    /* Verified padding */
+    border-radius: var(--border-radius);
+    color: var(--text-main);
+    /* #777 */
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+}
+
+/* Feather icon handling */
+.nav-menu ul li a i,
+.nav-menu ul li a svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 15px;
+    stroke-width: 2px;
+    color: var(--text-main);
+    /* Icons same color as text initially */
+    transition: color 0.2s;
+}
+
+.nav-menu ul li a:hover,
+.nav-menu ul li.active a {
+    background-color: #ffffff;
+    /* Often white background on active */
+    color: var(--text-dark);
+    box-shadow: var(--shadow-card);
+    /* Add shadow on active like cards */
+}
+
+.nav-menu ul li.active a i,
+.nav-menu ul li.active a svg {
+    color: var(--color-primary);
+}
+
+/* ------------------------------
+   Main Content
+------------------------------ */
+.app-content {
+    background-color: transparent;
+    padding: 20px 30px;
+    max-width: 1000px;
+    /* Limit content width for readability */
+    margin: 0 auto;
+    width: 100%;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    height: 60px;
+    position: relative;
+    /* Optional: Sticky header if desired */
+}
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+/* Music Player Styling */
+.header-music {
+    /* flex: 1;  <-- Remove this so it doesn't take up all center space */
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 8px 15px;
+    border-radius: 30px;
+    box-shadow: var(--shadow-card);
+    margin-left: auto;
+    /* Push to the right */
+    margin-right: 15px;
+    /* Spacing between Music and Search */
+    max-width: 400px;
+    transition: all 0.3s;
+}
+
+.header-music:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    /* Lift effect */
+}
+
+.music-cover {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.music-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Rotating Animation */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.music-cover.spin {
+    animation: spin 8s linear infinite;
+}
+
+.music-info {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-right: 15px;
+}
+
+.music-text {
+    font-size: 13px;
+    color: var(--text-dark);
+}
+
+.music-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-btn:hover {
+    color: var(--color-primary);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.music-btn i,
+.music-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Header Tools (Search, etc) */
+.header-tools {
+    display: flex;
+    align-items: center;
+}
+
+.search-trigger {
+    background: #ffffff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    color: var(--text-main);
+    transition: all 0.3s;
+}
+
+.search-trigger:hover {
+    background: var(--color-primary);
+    color: #fff;
+    transform: rotate(90deg);
+    /* Playful interaction */
+}
+
+.search-trigger svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Post Cards - The Core "Simple" Look */
+.post-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-card);
+    /* The Verified Subtle Shadow */
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease-up;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* Slightly lifted */
+}
+
+.post-cover {
+    height: 220px;
+    /* Slightly taller */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* Optional: Overlay gradient if needed */
+}
+
+.post-info {
+    padding: 25px 30px;
+    /* Verified Padding */
+}
+
+/* Metadata */
+.meta {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.meta i,
+.meta svg {
+    width: 14px;
+    height: 14px;
+    margin-right: 5px;
+}
+
+/* Title Exact Typography */
+.title {
+    font-size: 20px;
+    /* ~18-22px */
+    color: var(--text-dark);
+    /* #555 */
+    margin-bottom: 15px;
+    font-weight: 400;
+    /* Regular weight is KEY for that design */
+    line-height: 1.4;
+}
+
+.title a {
+    color: var(--text-dark);
+}
+
+.title a:hover {
+    color: var(--color-primary);
+}
+
+.excerpt {
+    color: var(--text-main);
+    /* #777 */
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.read-more {
+    display: none;
+    /* Many modern themes hide "Read More" and make title/cover clickable, check preference */
+}
+
+.content-footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+/* ------------------------------
+   Right Sidebar
+------------------------------ */
+.app-sidebar-right {
+    background-color: var(--bg-body);
+    /* Usually same as body, creating floating feel */
+    padding: 20px;
+    width: var(--width-sidebar);
+}
+
+.widget {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+}
+
+.widget-title {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.widget-title i,
+.widget-title svg {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+}
+
+.widget-body {
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+/* Blog Info Widget Specifics */
+.info-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.info-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.info-name {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.info-bio {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.info-stats {
+    display: flex;
+    justify-content: space-between;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.stat-value {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.info-social {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.social-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    transition: all 0.2s;
+}
+
+.social-btn:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.social-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.recent-posts ul li {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.tags-cloud .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags-cloud a {
+    background: rgba(0, 0, 0, 0.03);
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.tags-cloud a:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* ------------------------------
+   Responsive Design
+------------------------------ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet & Mobile */
+@media screen and (max-width: 900px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        /* Stack everything */
+    }
+
+    .app-aside,
+    .app-sidebar-right {
+        display: none;
+        /* Hide sidebars by default */
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .app-content {
+        padding: 15px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Mobile Menu Active State */
+    body.mobile-menu-open .app-aside {
+        display: flex;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 250px;
+        /* Slightly wider for touch */
+        border-right: 1px solid rgba(0, 0, 0, 0.1);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
+        /* Deep shadow */
+        animation: slideIn 0.3s ease-out;
+    }
+
+    body.mobile-menu-open {
+        overflow: hidden;
+        /* Prevent background scrolling */
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(-100%);
+        }
+
+        to {
+            transform: translateX(0);
+        }
+    }
+}
